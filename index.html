@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="h-screen">
+    <div>
+        <img class="h-100% w-100% relative" src="./image/kaylee-garrett-GaprWyIw66o-unsplash.jpg" alt="">
+        <h3 class="text-cyan-900 top-10 text-5xl font-semibold left-160 absolute">BMI CALCULATOR</h3>
+        <img class="mr-10 ml-10 w-180 rounded-lg absolute opacity-60 top-90 overflow-hidden left-98"
+            src="./image/Screenshot 2026-01-18 100934.png" alt="">
+
+    </div>
+
+    <div class="shadow-xl ml-10 mr-10 rounded-lg p-10 mt-10">
+        <h4 class="text-2xl font-bold mt-3 mb-5 text-center">Healthy BMI Range</h4>
+        <h5 class="text-2xl font-semibold mb-5 text-center">5 Ways To Prevent Abdominal Obesity</h5>
+        <p class="indent-8 text-justify text-base/8 ... ml-20 mr-20">Obesity is known to be a major contributor to poor health. It is a global problem that is continuing to rise,
+            largely fueled by the modern diet and lifestyle. Traditionally obesity is expressed by a body mass index
+            (BMI) exceeding 30, although a BMI over 25 which is indicative of being overweight can also be associated
+            with detrimental health effects. BMI is the ratio between weight and height. It continues to be the standard
+            for determining obesity but it is not always an accurate reflection of the body fat content. For example, a
+            muscular person may have a higher BMI which indicates obesity yet their body fat content is low.
+
+
+            Obesity waist circumference
+            Abdominal obesity is sometimes a better indicator of health risk associated with being overweight or obese.
+            BMI reflects total body fat and not the fat content in a specific area of the body. Abdominal circumference
+            and its ratio to hip size, known as the waist-to-hip ratio, or just the waist size alone are two ways to
+            determine the abdominal obesity. However, there are two types of fat that need to be considered in abdominal
+            obesity – subcutaneous and visceral.
+
+
+            Subcutaneous abdominal fat is the fat under the skin around the abdomen. It is more easily visible as a
+            flabby belly. Visceral fat is the fat accumulation around abdominal organs that is not visible without
+            diagnostic investigations like an MRI (magnetic resonance imaging). Between the two, visceral fat is
+            believed to be the more dangerous type. When looking at ways to counteract the effects of abdominal obesity,
+            the focus should be on preventing and undoing visceral fat accumulation.</p>
+        <ul class="list-disc list-inside text-base/8 ... ml-20 mr-20">
+            <li>Control Daily Calories
+            </li>
+            <li>Limit Carbs and Fat
+            </li>
+            <li>150 Minutes Of Exercise
+            </li>
+            <li>Reduce Stress Levels
+            </li>
+            <li>Get Enough Sleep</li>
+            </li>
+        </ul>
+        <div class="flex gap-4 mt-10">
+            <img class="w-80 rounded-md" src="./image/slaapwijsheid-nl-mHWmTL_EtLQ-unsplash.jpg" alt="">
+            <img class="w-70 rounded-md" src="./image/jannis-brandt-8manzosDSGM-unsplash.jpg" alt="">
+            <img class="w-80 rounded-md" src="./image/bluewater-sweden-EsSjnBhJqCs-unsplash.jpg" alt="">
+            <img class="w-70 rounded-md" src="./image/taylor-kiser-EvoIiaIVRzU-unsplash.jpg" alt="">
+            <img class="w-70 rounded-md" src="./image/amin-ramezani-ntOmzfcJ-Mg-unsplash.jpg" alt="">
+        </div>
+    </div>
+
+    <div class="relative">
+        <img class=" h-200 w-200 opacity-20 rounded-lg ml-100 mt-10" src="./image/shapelined-_JBKdviweXI-unsplash.jpg" alt="">
+        <div class="absolute top-10 left-100">
+            
+            <h2 class="text-gray-800 ml-70 font-bold text-3xl pt-5">Calculate your BMI</h2>
+           <div class="flex mt-20">
+                <h4 class="text-black ml-40 text-xl">Age : </h4>
+                <input id="result1" class="bg-gray-100 ml-2 rounded-md shadow-md w-85 p-2 text-black" type="text" placeholder="Enter your age">
+           </div>
+           <div class="flex mt-15">
+                <h4 class="text-black ml-40 text-xl">weight : </h4>
+                <input id="result2" class="bg-gray-100  ml-2 rounded-md shadow-md w-80 p-2 text-black" type="text" placeholder="Enter your weight(kg)">
+           </div>
+            <div class="flex mt-15">
+                <h4 class="text-black ml-40 text-xl">height : </h4>
+                <input id="result3" class="bg-gray-100  ml-2 rounded-md shadow-md w-80 p-2 text-black" type="text" placeholder="Enter your height">
+           </div>
+                      <div class="result text-cyan-900 ml-5 mt-20 text-xl w-180 indent-8 text-justify  "></div>
+
+
+           <div class="mt-30 ml-60">
+            <button onclick="calculating()" class="bg-cyan-800 text-white hover:text-black hover:border-1 hover:bg-white rounded-md w-25 pt-2 pb-2  ">Calculate</button>
+            <button onclick="resetClick()" class="bg-cyan-800 text-white hover:text-black hover:border-1 hover:bg-white ml-20 rounded-md w-25 pt-2 pb-2  ">Reset </button>
+           </div>
+           
+        </div>
+    </div>
+<script>
+    function resetClick(){
+    result1.value=""
+    result2.value=""
+    result3.value=""
+}
+function calculating(){
+   let  weight = document.getElementById("result2").value
+   let height=document.getElementById("result3").value
+   let result=document.querySelector(".result")
+   height=height/100
+  let bmi= weight/(height*height)
+
+  if (bmi<18.5) {
+    result.innerHTML="UnderWeight - May cause weakness, low immunity and fatigue.[🌱 You are underweight. Your body may just need a little more nourishment and care. You’re doing great by taking this step toward better health]"   
+  }
+  else if(bmi<25){
+    result.innerHTML= "Normal Weight -ideal and healthy body condition.[🎉 Awesome! You are in a healthy weight range. Keep up your balanced and active lifestyle 💪✨]"
+  }
+  else if(bmi<30){
+    result.innerHTML= "OverWeight -Heigher risk of diabetes,heart disease and BP.[🌿 You are slightly above the ideal range. Small positive changes can lead to big improvements — you’ve got this!]"
+
+  }
+  else if(bmi<35){
+    result.innerHTML= "Obese Class 1 - Moderate obesity, health risk-medical guidance recomented.[Obese Class I. Don’t worry — steady healthy habits can bring wonderful results. Believe in yourself] "
+
+  }
+  else if(bmi<40){
+    result.innerHTML= "Obese Class 2 - Severe obesity, health risk--medical guidance recomented.[Obese Class II. Remember, progress is progress — every healthy choice matters] "
+  }
+  else{
+    result.innerHTML= "Obese Class 3 - Very severe obesity ,Serious health risk-medical guidance recomented.[Obese Class III. You are strong, and support is always available. Take one step at a time toward a healthier you] "
+  }
+  
+}
+
+</script>
+
+
+</body>
+
+</html>
+ <!-- <script>
+        function btnClick(){
+            var ageFetch=document.getElementById("ageNumber").value
+            var result=document.querySelector(".result")
+            if(ageFetch>=18){
+            result.innerHTML= "Eligible"
+            }
+                else{
+                    result.innerHTML="Not Eligible"
+
+                }
+                
+          
+        }
+    </script> -->
